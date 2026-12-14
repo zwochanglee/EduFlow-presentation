@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduFlow Maroc — Présentation Exécutive Fondateurs & Directions</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 0.75; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+    .slide-enter { animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .stagger-1 { animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both; }
+    .stagger-2 { animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.10s both; }
+    .stagger-3 { animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+    .stagger-4 { animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+    .live-dot { animation: pulseDot 2s ease-in-out infinite; }
+    .bar-fill { transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+  </style>
+</head>
+<body class="m-0 p-0 min-h-screen flex flex-col antialiased" style="background:#F8F7F4; color:#16202B; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;">
+  <!-- Top Executive Header -->
+  <header class="px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3" style="background:#FFFFFF; border-bottom:1px solid #E5E2DA;">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-sm font-extrabold" style="background:#E6EEF5; color:#1E4D78; border:1px solid #C9D9E8;">
+        E
+      </div>
+      <div class="min-w-0">
+        <p class="truncate text-sm font-bold" style="color:#16202B;">EduFlow Maroc</p>
+        <p id="header-sub" class="truncate text-xs" style="color:#586470;">Dossier de Présentation — Fondateurs &amp; Directions d'Écoles</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <div class="inline-flex rounded-md p-0.5 text-xs" style="background:#F8F7F4; border:1px solid #E5E2DA;">
+        <button id="lang-fr" type="button" onclick="setLang('fr')" class="rounded px-2.5 py-1 font-semibold cursor-pointer" style="background:#FFFFFF; color:#1E4D78; border:1px solid #E5E2DA;">FR</button>
+        <button id="lang-en" type="button" onclick="setLang('en')" class="rounded px-2.5 py-1 font-semibold cursor-pointer" style="color:#586470;">EN</button>
+      </div>
+      <span id="slide-counter" class="tabular-nums rounded-md px-2.5 py-1 text-xs font-bold" style="background:#F8F7F4; border:1px solid #E5E2DA; color:#16202B;">1 / 10</span>
+    </div>
+  </header>
+
+  <!-- Progress Bar -->
+  <div class="h-1 w-full" style="background:#E5E2DA;">
+    <div id="progress-bar" class="bar-fill h-full" style="width:10%; background:#1E4D78;"></div>
+  </div>
+
+  <!-- Main Presentation Stage -->
+  <main class="flex-1 flex items-center justify-center px-4 sm:px-8 py-5">
+    <div id="slide-stage" class="w-full max-w-6xl rounded-md p-6 sm:p-9" style="background:#FFFFFF; border:1px solid #E5E2DA;">
+      <!-- Dynamic Slide Content -->
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3" style="background:#FFFFFF; border-top:1px solid #E5E2DA;">
+    <button id="prev-btn" type="button" onclick="prevSlide()" class="inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-semibold cursor-pointer disabled:opacity-40" style="background:#F8F7F4; border:1px solid #E5E2DA; color:#16202B;">
+      <span>←</span>
+      <span id="prev-label">Précédent</span>
+    </button>
+
+    <div id="slide-dots" class="flex items-center gap-1.5 overflow-x-auto py-1"></div>
+
+    <button id="next-btn" type="button" onclick="nextSlide()" class="inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-xs font-semibold cursor-pointer" style="background:#1E4D78; color:#FFFFFF;">
+      <span id="next-label">Suivant</span>
+      <span>→</span>
+    </button>
+  </footer>
+
+  <script>
+    let currentSlide = 0;
+    let lang = "fr";
+    let selectedRoleIdx = 0;
+    let calcTuition = true;
+    let calcTransport = true;
+    let calcCanteen = true;
+    let calcMethod = "cash";
+
+    const T = {
+      fr: {
+        headerSub: "Dossier de Présentation — Fondateurs & Directions d'Écoles",
+        prev: "Précédent",
+        next: "Suivant",
+        finish: "Revenir au début",
+        slides: [
+          {
+            kicker: "01 · SYNTHÈSE EXÉCUTIVE",
+            title: "Pilotez Votre Établissement Avec Clarté, Rigueur et Sérénité",
+            subtitle: "EduFlow réunit l'administration, la pédagogie, la caisse, le transport/cantine et les portails Familles & Enseignants dans une plateforme unique, conçue pour l'école privée marocaine.",
+            type: "hero",
+            problems: [
+              { tag: "Scolarité", title: "Dossiers & fichiers éclatés", desc: "Fiches élèves sur Excel, cahiers de présence papier, pièces justificatives égarées et saisies répétées." },
+              { tag: "Trésorerie", title: "Caisse & chèques difficiles à suivre", desc: "Carnets de reçus manuels, oublis d'échéances de chèques, erreurs de fratries et suivi complexe du transport/cantine." },
+              { tag: "Direction", title: "Zéro visibilité temps réel", desc: "Impossible de connaître à la minute le taux de recouvrement par cycle, les appels non faits ou l'avancement des notes." }
+            ],
+            metrics: [
+              { label: "Cycles pris en charge", val: "Maternelle → 2BAC", sub: "Primaire (0–10) · Collège & Lycée (0–20)" },
+              { label: "Langues & Direction", val: "FR · العربية · EN", sub: "Interface & documents bilingues RTL/LTR" },
+              { label: "Conformité Maroc", val: "Massar & CNDP 09-08", sub: "Code Massar/CNE, consentements & audit" },
+              { label: "Identité Établissement", val: "100% Marque Blanche", sub: "Votre logo, votre nom et vos couleurs" }
+            ]
+          },
+          {
+            kicker: "02 · GOUVERNANCE & SÉCURITÉ",
+            title: "Un Espace Dédié Pour Chaque Métier de l'École",
+            subtitle: "Sélectionnez un profil ci-dessous pour découvrir son périmètre exact : chaque collaborateur va droit à l'essentiel, sans erreur ni accès superflu.",
+            type: "roles",
+            roles: [
+              {
+                name: "Fondateur / Directeur",
+                badge: "Pilotage Global",
+                summary: "Vision à 360° sur la santé financière, pédagogique et disciplinaire de l'école.",
+                items: [
+                  "Tableau de bord exécutif : taux d'assiduité du jour, encaissements mensuels, impayés et chèques à 7 jours",
+                  "Supervision des bulletins semestriels, conseils de classe et passage d'année",
+                  "Gestion des utilisateurs, rôles, paramètres établissement et journal d'audit CNDP"
+                ]
+              },
+              {
+                name: "Secrétaire / Scolarité",
+                badge: "Dossiers & Flux",
+                summary: "Zéro papier à l'accueil : dossiers élèves, certificats et emplois du temps centralisés.",
+                items: [
+                  "Pipeline d'admissions complet (Pré-inscrit → Test → Liste d'attente → Inscrit) + import Excel/Massar",
+                  "Coffre-fort numérique élève (acte de naissance, CIN tuteur, assurance, photo) & carte scolaire",
+                  "File des demandes de documents parents avec émission PDF instantanée ou personnalisée"
+                ]
+              },
+              {
+                name: "Surveillant Général",
+                badge: "Vie Scolaire",
+                summary: "Suivi rigoureux de la ponctualité, des absences et du climat scolaire.",
+                items: [
+                  "Contrôle des appels manquants par classe et validation des justificatifs d'absence",
+                  "Billets de retard, observations, avertissements et suivi des rendez-vous Parents–Professeurs",
+                  "Planification des remplacements d'enseignants et des surveillances d'examens"
+                ]
+              },
+              {
+                name: "Comptable / Économe",
+                badge: "Trésorerie & Caisse",
+                summary: "Un guichet de caisse rapide, précis et sans doublon pour les paiements et chèques.",
+                items: [
+                  "Caisse POS centrée sur l'élève : pré-remplissage parent, fratries et ventilation FIFO",
+                  "Paiement mensuel direct avec suggestion automatique Transport & Cantine + blocage anti-doublon",
+                  "Suivi des chèques (Reçu → Déposé → Encaissé / Impayé), impayés et reçus officiels détaillés"
+                ]
+              },
+              {
+                name: "Enseignant",
+                badge: "Pédagogie",
+                summary: "Une interface épurée : le professeur ne voit strictement que ses classes et ses élèves.",
+                items: [
+                  "Appel automatique : ouvre directement la classe et la séance en cours selon son emploi du temps",
+                  "Saisie rapide des notes par contrôle (0–10 ou 0–20) avec calcul des mentions",
+                  "Publication de cours détaillés (supports PDF/vidéo) et quiz en ligne corrigés"
+                ]
+              },
+              {
+                name: "Parent & Élève",
+                badge: "Portail Familles",
+                summary: "Un lien transparent et moderne qui réduit les appels au secrétariat.",
+                items: [
+                  "Vue fratrie unifiée : un seul compte parent pour suivre tous les enfants (Primaire, Collège, Lycée)",
+                  "Téléchargement des bulletins officiels 1 page PDF, carte scolaire et certificats de scolarité",
+                  "Suivi des absences, devoirs/cours, calendrier des vacances, paiements et prise de RDV"
+                ]
+              }
+            ]
+          },
+          {
+            kicker: "03 · ADMISSIONS & CARTE SCOLAIRE",
+            title: "De la Pré-Inscription au Coffre-Fort Numérique & Carte Élève",
+            subtitle: "Digitalisez l'intégralité du dossier administratif de chaque élève, de son test d'entrée jusqu'à son suivi mensuel.",
+            type: "cards4",
+            cards: [
+              {
+                tag: "Pipeline Admissions",
+                title: "Suivi & Import Massar / Excel",
+                desc: "Suivez chaque candidat (Pré-inscrit → Test d'entrée → Accepté → Inscrit en classe). Importez vos listes existantes avec prévisualisation à blanc avant validation.",
+                detail: "Code Massar / CNE · Export XLSX & CSV"
+              },
+              {
+                tag: "Coffre-Fort Numérique",
+                title: "Zéro Pièce Perdue",
+                desc: "Stockez et vérifiez l'extrait d'acte de naissance, la CIN du tuteur, l'attestation d'assurance scolaire et la photo d'identité directement sur la fiche élève.",
+                detail: "Suivi d'état : Manquant · Fourni · Vérifié"
+              },
+              {
+                tag: "Carte Scolaire Marocaine",
+                title: "Carte Photo & Suivi Mensuel",
+                desc: "Générez la carte scolaire avec photo et code Massar. Au verso, le suivi mensuel digitalisé reprend la logique du tampon mensuel pour les paiements.",
+                detail: "Impression immédiate · Contrôle rapide"
+              },
+              {
+                tag: "Rentrée & Prorata",
+                title: "Facturation Juste Dès l'Arrivée",
+                desc: "Un élève inscrit en cours d'année bénéficie d'un calcul prorata automatique des frais restants, et les départs clôturent proprement ses abonnements.",
+                detail: "Prorata automatique · Zéro facturation fantôme"
+              }
+            ]
+          },
+          {
+            kicker: "04 · PÉDAGOGIE, NOTES & BULLETINS",
+            title: "Barèmes 0–10 / 0–20, Cours, Quiz & Bulletins Officiels 1 Page",
+            subtitle: "Chaque cycle respecte les règles d'évaluation marocaines avec verrouillage des bulletins publiés.",
+            type: "cards4",
+            cards: [
+              {
+                tag: "Notation Adaptée",
+                title: "Primaire (/10) & Collège-Lycée (/20)",
+                desc: "Paramétrez les coefficients par matière, le poids d'assiduité et les dispenses médicales (ex. EPS) automatiquement exclues du calcul de la moyenne.",
+                detail: "Contrôles continus · Examens · Devoirs"
+              },
+              {
+                tag: "Bulletins Officiels",
+                title: "Génération & Verrouillage PDF",
+                desc: "Calculez la moyenne pondérée, le rang dans la classe et la mention (Très Bien, Bien, Assez Bien…). Le bulletin 1 page bilingue est prêt à imprimer ou télécharger.",
+                detail: "Mise en page officielle Royaume du Maroc"
+              },
+              {
+                tag: "LMS Séparé",
+                title: "Cours Détaillés & Quiz en Ligne",
+                desc: "Espace pédagogique distinct de l'emploi du temps : les professeurs publient leurs chapitres, fiches PDF et quiz interactifs accessibles aux élèves et à la direction.",
+                detail: "Visibilité Direction · Suivi des soumissions"
+              },
+              {
+                tag: "Excellence",
+                title: "Cérémonies & Attestations",
+                desc: "Organisez les remises de prix par cycle/classe, envoyez les invitations parents avec suivi RSVP et éditez des attestations numérotées.",
+                detail: "Check-in jour J · Attestations officielles"
+              }
+            ]
+          },
+          {
+            kicker: "05 · EMPLOI DU TEMPS & VIE SCOLAIRE",
+            title: "Planification Sans Conflit, Mode Ramadan & Appel Automatique",
+            subtitle: "Gagnez des heures chaque semaine grâce à une grille intelligente reliée directement à l'appel des enseignants.",
+            type: "split",
+            leftTitle: "Emplois du Temps & Contraintes",
+            leftItems: [
+              "Triple protection anti-conflit : bloque automatiquement tout chevauchement de Classe, d'Enseignant ou de Salle",
+              "Sélection en cascade Classe → Matière avec pré-sélection automatique du professeur titulaire",
+              "Générateur en lot multi-jours + séances ponctuelles et mode « Aujourd'hui » vs « Semaine »",
+              "Mode Ramadan : décalage horaire global configurable sans recréer les emplois du temps"
+            ],
+            rightTitle: "Appel Intelligent & Vie Scolaire",
+            rightItems: [
+              "Appel auto-sélectionné : dès l'ouverture, l'enseignant est positionné sur sa classe et sa séance actuelle",
+              "Validation d'un justificatif / congé élève = justification automatique des absences sur la période",
+              "Gestion des remplacements d'enseignants absents et calendrier des surveillances d'examens",
+              "Calendrier annuel des vacances scolaires & jours fériés éditable par l'administration"
+            ]
+          },
+          {
+            kicker: "06 · CAISSE POS, CHÈQUES & SERVICES",
+            title: "Une Caisse Pensée Pour le Quotidien du Comptable Marocain",
+            subtitle: "Testez la logique d'encaissement ci-dessous : sélectionnez les frais de l'élève et observez le calcul instantané du reçu.",
+            type: "pos",
+            tuitionLabel: "Scolarité — Janvier 2027",
+            transportLabel: "Transport (Ligne 1 — Maârif / Gauthier)",
+            canteenLabel: "Cantine Scolaire (Déjeuner Complet)",
+            guardNote: "Sécurité anti-doublon : un mois déjà réglé est verrouillé (« Déjà payé ✓ ») côté écran et serveur."
+          },
+          {
+            kicker: "07 · PORTAIL PARENTS & DOCUMENTS",
+            title: "Des Familles Autonomes, Un Secrétariat Libéré",
+            subtitle: "Réduisez drastiquement les déplacements et appels téléphoniques grâce aux services en ligne parents.",
+            type: "cards4",
+            cards: [
+              {
+                tag: "Auto-Service PDF",
+                title: "Certificats Instantanés",
+                desc: "Le parent demande un certificat de scolarité ou attestation d'inscription : le document officiel numéroté est généré et téléchargeable immédiatement.",
+                detail: "Numérotation automatique DOC-2026-..."
+              },
+              {
+                tag: "Circuit Secrétariat",
+                title: "Demandes Spécifiques Tracées",
+                desc: "Pour une attestation sur mesure (bonne conduite, duplicata…), la demande arrive en file au secrétariat qui joint le fichier et notifie le parent.",
+                detail: "Statut temps réel · Notification automatique"
+              },
+              {
+                tag: "Alertes Multi-Canaux",
+                title: "Email, WhatsApp & SMS",
+                desc: "Informez les parents dès la publication d'un bulletin, d'une absence non justifiée, d'un document prêt ou d'un avis de l'école.",
+                detail: "Journal d'envoi détaillé & relances"
+              },
+              {
+                tag: "Rendez-Vous & Avis",
+                title: "Dialogue École–Famille",
+                desc: "Demandes de rendez-vous Parents–Professeurs avec créneaux confirmés, cahier de correspondance et annonces ciblées.",
+                detail: "Traçabilité complète des échanges"
+              }
+            ]
+          },
+          {
+            kicker: "08 · PASSAGE D'ANNÉE & RAPPORTS",
+            title: "Pilotage Analytique & Passage d'Année Sans Rupture",
+            subtitle: "Préparez chaque rentrée sereinement et suivez vos indicateurs clés en un clic.",
+            type: "split",
+            leftTitle: "Conseil de Classe & Multi-Années",
+            leftItems: [
+              "Création et clonage des années scolaires & semestres en 1 clic",
+              "Écran Conseil de classe : décision par élève (Admis, Redoublant, Orientation, Lauréat, Départ) avec affichage de sa moyenne et de son solde impayé",
+              "Transfert de classe en cours d'année en préservant 100 % des notes déjà saisies",
+              "Historique scolaire et financier conservé d'une année à l'autre sur la fiche élève"
+            ],
+            rightTitle: "5 Rapports Analytiques Prêts à Exporter",
+            rightItems: [
+              "Feuille de présence mensuelle par élève et par classe (matrice P / A / R / E)",
+              "Liste des élèves absents et suivi des retards sur la période",
+              "Taux de recouvrement financier par cycle (Maternelle, Primaire, Collège, Lycée)",
+              "Statistiques détaillées des notes & annuaire complet des contacts parents (CSV)"
+            ]
+          },
+          {
+            kicker: "09 · CONFORMITÉ & IDENTITÉ",
+            title: "Conformité CNDP 09-08 & Image de Marque de Votre École",
+            subtitle: "Inspirez confiance aux parents et protégez les données de votre établissement.",
+            type: "cards4",
+            cards: [
+              {
+                tag: "Loi 09-08 CNDP",
+                title: "Registre des Consentements",
+                desc: "Suivi nominatif des autorisations parentales (droit à l'image, traitement des données, SMS) avec date, statut et nom du signataire.",
+                detail: "Conforme aux exigences réglementaires au Maroc"
+              },
+              {
+                tag: "Traçabilité",
+                title: "Journal d'Audit Immuable",
+                desc: "Chaque modification critique (notes, bulletins, factures, paiements, dossiers médicaux) est horodatée avec l'auteur et les valeurs avant/après.",
+                detail: "Sécurité interne & contrôle de gestion"
+              },
+              {
+                tag: "Marque Blanche",
+                title: "Votre École au Premier Plan",
+                desc: "Logo, nom officiel, devise, slogan et thème de couleur adaptés à votre établissement — vos parents voient votre marque, pas un logiciel générique.",
+                detail: "Personnalisation multi-campus incluse"
+              },
+              {
+                tag: "Performance",
+                title: "Interface Rapide & Épurée",
+                desc: "Design professionnel sobre et lisible sur ordinateur comme sur tablette, sans menus surchargés ni jargon technique.",
+                detail: "Prise en main immédiate par vos équipes"
+              }
+            ]
+          },
+          {
+            kicker: "10 · DÉPLOIEMENT & DÉMONSTRATION",
+            title: "Opérationnel en 4 Jours & Démonstration Live",
+            subtitle: "Un accompagnement clé en main pour passer de l'ancien fonctionnement à EduFlow dès cette semaine.",
+            type: "closing",
+            roadmap: [
+              { day: "Jour 1", title: "Identité & Paramètres", desc: "Logo, cycles, classes, matières, coefficients et grilles tarifaires." },
+              { day: "Jour 2", title: "Import Excel & Massar", desc: "Import vérifié de vos élèves, parents, enseignants et emplois du temps." },
+              { day: "Jour 3", title: "Formation Équipes", desc: "Prise en main ciblée (30 min par rôle : secrétariat, caisse, profs)." },
+              { day: "Jour 4", title: "Ouverture Familles", desc: "Activation des comptes parents & élèves et premiers certificats en ligne." }
+            ],
+            demoTitle: "Parcours de Démonstration Live (5 min)",
+            demoSteps: [
+              "1. Connexion Directeur — KPIs du jour, recouvrement & alertes",
+              "2. Connexion Comptable — Encaisser un mois + Transport/Cantine & imprimer le reçu",
+              "3. Connexion Professeur — Appel auto-sélectionné & saisie de notes",
+              "4. Connexion Parent (3 enfants) — Consulter le bulletin PDF & générer un certificat"
+            ]
+          }
+        ]
+      },
+      en: {
+        headerSub: "Executive Presentation — School Owners & Leadership",
+        prev: "Previous",
+        next: "Next",
+        finish: "Back to Start",
+        slides: [
+          {
+            kicker: "01 · EXECUTIVE SUMMARY",
+            title: "Run Your School With Clarity, Control, and Peace of Mind",
+            subtitle: "EduFlow unifies administration, academics, cashiering, transport/canteen, and Parent & Teacher portals in one platform built specifically for Moroccan private schools.",
+            type: "hero",
+            problems: [
+              { tag: "Records", title: "Scattered spreadsheets & paper", desc: "Student rosters in Excel, paper attendance sheets, misplaced files, and duplicate data entry." },
+              { tag: "Cashier", title: "Complex fee & cheque tracking", desc: "Manual receipt books, missed post-dated cheque maturities, sibling errors, and separate bus/canteen tracking." },
+              { tag: "Leadership", title: "No live visibility", desc: "Hard to see real-time fee recovery by cycle, missing roll calls, or term grading progress." }
+            ],
+            metrics: [
+              { label: "Full K-12 Coverage", val: "Preschool → 2BAC", sub: "Primary (0–10) · Middle & High (0–20)" },
+              { label: "Languages", val: "FR · العربية · EN", sub: "Full RTL/LTR UI & bilingual PDFs" },
+              { label: "Morocco Ready", val: "Massar & CNDP 09-08", sub: "Massar/CNE codes, consents & audit" },
+              { label: "School Identity", val: "100% White-Label", sub: "Your school logo, name & brand colors" }
+            ]
+          },
+          {
+            kicker: "02 · ROLE-BASED GOVERNANCE",
+            title: "A Dedicated Workspace for Every Role in Your School",
+            subtitle: "Click any role below to inspect its exact permissions — focused, clean, and secure.",
+            type: "roles",
+            roles: [
+              {
+                name: "Owner / Director",
+                badge: "Executive",
+                summary: "360° real-time visibility over financial health, academics, and daily operations.",
+                items: [
+                  "Live KPIs: daily attendance rate, monthly collections, overdue balances, and maturing cheques",
+                  "Term report card locking, Conseil de classe promotion, and multi-year oversight",
+                  "User/role management, school branding settings, and CNDP audit trail"
+                ]
+              },
+              {
+                name: "Secretary / Registrar",
+                badge: "Admissions & Docs",
+                summary: "Paperless front desk with centralized student files, certificates, and schedules.",
+                items: [
+                  "Admissions pipeline (Pre-registered → Entry Test → Waitlist → Enrolled) + Excel/Massar import",
+                  "Digital document vault (birth cert, guardian ID, insurance, photo) & student ID card",
+                  "Parent document request queue with instant or custom PDF issuance"
+                ]
+              },
+              {
+                name: "General Supervisor",
+                badge: "School Life",
+                summary: "Tight oversight of daily attendance, excuses, discipline, and exam invigilation.",
+                items: [
+                  "Missing roll-call monitor by class and leave/excuse validation",
+                  "Late slips, behavioral logs, warnings, and parent–teacher meeting tracking",
+                  "Teacher substitution management and exam supervision scheduling"
+                ]
+              },
+              {
+                name: "Accountant / Bursar",
+                badge: "Cashier & Finance",
+                summary: "Fast, error-proof POS cashiering built around students, families, and cheques.",
+                items: [
+                  "Student-first POS drawer: auto-filled parent name, sibling toggle, and FIFO split",
+                  "Direct monthly fee collection with automatic Bus/Canteen suggestions & duplicate guard",
+                  "Post-dated cheque tracking (Received → Deposited → Cashed/Bounced) & detailed receipts"
+                ]
+              },
+              {
+                name: "Teacher",
+                badge: "Teaching",
+                summary: "Distraction-free desk scoped strictly to the teacher's own classes and students.",
+                items: [
+                  "Auto-attendance: opens directly to the teacher's current live timetable session",
+                  "Fast gradebook entry (0–10 or 0–20) with automated honor mentions",
+                  "Rich course materials (PDFs/lessons) and auto-graded online quizzes"
+                ]
+              },
+              {
+                name: "Parent & Student",
+                badge: "Family Portal",
+                summary: "Transparent family communication that cuts routine front-desk phone calls.",
+                items: [
+                  "Unified sibling view: one parent login for all children across Primary, Middle, and High",
+                  "1-page official PDF report cards, student ID card, and instant school certificates",
+                  "Live attendance history, courses/quizzes, holiday calendar, fees, and teacher meetings"
+                ]
+              }
+            ]
+          },
+          {
+            kicker: "03 · ADMISSIONS & ID CARD",
+            title: "From Pre-Registration to Digital Vault & Student Card",
+            subtitle: "Track every applicant and preserve every required file digitally from day one.",
+            type: "cards4",
+            cards: [
+              { tag: "Admissions", title: "Pipeline & Massar Import", desc: "Track Pre-registered → Entry Test → Accepted → Enrolled, with validated Excel/Massar dry-run imports.", detail: "Massar/CNE · XLSX & CSV Export" },
+              { tag: "Vault", title: "Digital Document Vault", desc: "Archive birth certificates, guardian ID copies, insurance certificates, and student photos per student.", detail: "Status: Missing · Submitted · Verified" },
+              { tag: "ID Card", title: "Moroccan Student Card", desc: "Printable student card with photo, Massar code, and digitalized monthly payment stamp tracking.", detail: "Instant PDF · Monthly verification" },
+              { tag: "Proration", title: "Fair Late-Entry Billing", desc: "Students joining mid-year automatically get prorated tuition; withdrawals cleanly close active services.", detail: "Zero overbilling · Clean offboarding" }
+            ]
+          },
+          {
+            kicker: "04 · ACADEMICS & REPORT CARDS",
+            title: "0–10 / 0–20 Scales, Courses, Quizzes & 1-Page PDF Bulletins",
+            subtitle: "Native support for Moroccan grading rules, subject exemptions, and locked term publishing.",
+            type: "cards4",
+            cards: [
+              { tag: "Grading", title: "Primary (/10) & Secondary (/20)", desc: "Subject coefficients, attendance weight, and medical exemptions excluded cleanly from averages.", detail: "Continuous tests · Exams · Homework" },
+              { tag: "Bulletins", title: "Locked 1-Page PDFs", desc: "Class-level publishing calculates rank and honors, releasing bilingual 1-page PDF report cards.", detail: "Official Moroccan bulletin layout" },
+              { tag: "LMS", title: "Detailed Courses & Quizzes", desc: "Dedicated learning space separated from timetables, with downloadable lessons and auto-graded quizzes.", detail: "Admin oversight · Student submissions" },
+              { tag: "Ceremonies", title: "Laureates & Certificates", desc: "Manage end-of-year award ceremonies, parent invitations, RSVPs, and numbered certificates.", detail: "Event check-in · Numbered awards" }
+            ]
+          },
+          {
+            kicker: "05 · TIMETABLES & ROLL CALL",
+            title: "Conflict-Free Scheduling, Ramadan Mode & Auto-Attendance",
+            subtitle: "Timetables prevent double-bookings and power teacher roll calls automatically.",
+            type: "split",
+            leftTitle: "Smart Timetable Engine",
+            leftItems: [
+              "Triple conflict check: prevents overlapping Class, Teacher, or Room bookings",
+              "Cascading Class → Subject selector with automatic teacher pre-fill",
+              "Multi-day bulk generator + one-off sessions and Today vs Week views",
+              "Ramadan Mode: global schedule shift without rebuilding the timetable"
+            ],
+            rightTitle: "Auto-Attendance & School Life",
+            rightItems: [
+              "Auto-selects the teacher's current live class session when opening roll call",
+              "Approved leave requests automatically mark weekday absences as excused",
+              "Teacher substitution log and exam supervision calendar",
+              "Editable annual school holidays & breaks calendar visible to families"
+            ]
+          },
+          {
+            kicker: "06 · CASHIER POS, CHEQUES & SERVICES",
+            title: "A Cashier Workflow Built for School Bursars",
+            subtitle: "Try the live fee simulator below: toggle active student services and watch the receipt total update.",
+            type: "pos",
+            tuitionLabel: "Tuition — January 2027",
+            transportLabel: "Transport (Route 1 — Maârif / Gauthier)",
+            canteenLabel: "Canteen (Full Lunch Plan)",
+            guardNote: "Duplicate-month guard active: paid months are locked (« Already paid ✓ ») in both UI and API."
+          },
+          {
+            kicker: "07 · PARENT PORTAL & DOCUMENTS",
+            title: "Self-Service Families, Lighter Front-Desk Workload",
+            subtitle: "Cut routine queues and phone calls with instant certificates and multi-channel alerts.",
+            type: "cards4",
+            cards: [
+              { tag: "Instant PDF", title: "Auto-Generated Certificates", desc: "Parents request an enrollment certificate and download the numbered official PDF immediately.", detail: "Auto-numbered DOC-2026-..." },
+              { tag: "Front Desk", title: "Custom Document Queue", desc: "Custom requests notify staff, who attach the signed scan and automatically notify the parent.", detail: "Live status · Auto notification" },
+              { tag: "Multi-Channel", title: "Email, WhatsApp & SMS", desc: "Notify families automatically when report cards publish, absences occur, or documents are ready.", detail: "Full delivery log & retries" },
+              { tag: "Meetings", title: "Parent–Teacher Sync", desc: "Structured meeting requests with confirmed time slots and tracked correspondence.", detail: "Full communication history" }
+            ]
+          },
+          {
+            kicker: "08 · ROLLOVER & ANALYTICS",
+            title: "Year-End Class Rollover & Exportable Analytics",
+            subtitle: "Prepare next year's classes in minutes while keeping every historical record intact.",
+            type: "split",
+            leftTitle: "Conseil de Classe & Multi-Year",
+            leftItems: [
+              "1-click creation and cloning of academic years & terms",
+              "Rollover screen showing each student's average and unpaid balance before promotion",
+              "Mid-year class transfers that preserve 100% of recorded grades",
+              "Complete multi-year academic & financial history on every student profile"
+            ],
+            rightTitle: "5 Analytics Reports (CSV Ready)",
+            rightItems: [
+              "Monthly attendance matrix by student and class (P / A / L / E)",
+              "Absentees & tardiness follow-up report",
+              "Fee recovery rate broken down by cycle (Preschool, Primary, Middle, High)",
+              "Assessment gradebook statistics & parent contact directory"
+            ]
+          },
+          {
+            kicker: "09 · COMPLIANCE & BRANDING",
+            title: "CNDP Law 09-08 Compliance & Your School's Brand",
+            subtitle: "Build trust with parents through rigorous data governance and white-label polish.",
+            type: "cards4",
+            cards: [
+              { tag: "CNDP 09-08", title: "Named Consent Ledger", desc: "Track parental consents (photo rights, data processing, SMS) with signer name, date, and status.", detail: "Moroccan privacy law ready" },
+              { tag: "Audit Trail", title: "Immutable Activity Log", desc: "Every sensitive change (grades, bulletins, invoices, payments, medical) records actor & before/after.", detail: "Internal governance & control" },
+              { tag: "White-Label", title: "Your Brand Front & Center", desc: "Custom logo, school name, tagline, and color palette — families experience your school's brand.", detail: "Multi-campus support included" },
+              { tag: "Usability", title: "Clean, Non-Technical UI", desc: "Calm, readable interface on desktop and tablet with zero clutter or technical jargon.", detail: "Fast staff adoption" }
+            ]
+          },
+          {
+            kicker: "10 · ROLLOUT & LIVE DEMO",
+            title: "Live in 4 Days & 5-Minute Executive Demo",
+            subtitle: "A structured launch plan to bring your school onto EduFlow this week.",
+            type: "closing",
+            roadmap: [
+              { day: "Day 1", title: "Branding & Fee Setup", desc: "Logo, cycles, classes, subjects, coefficients, and fee plans." },
+              { day: "Day 2", title: "Excel & Massar Import", desc: "Validated import of students, parents, teachers, and timetables." },
+              { day: "Day 3", title: "Team Onboarding", desc: "Focused 30-min walkthroughs by role (front desk, bursar, teachers)." },
+              { day: "Day 4", title: "Family Launch", desc: "Activate parent & student portals and first online certificates." }
+            ],
+            demoTitle: "5-Minute Live Demo Walkthrough",
+            demoSteps: [
+              "1. Director Login — Daily KPIs, recovery rate & missing roll calls",
+              "2. Accountant Login — Collect monthly fee + Bus/Canteen & print receipt",
+              "3. Teacher Login — Auto-selected live roll call & gradebook",
+              "4. Parent Login (3 siblings) — View PDF report card & generate certificate"
+            ]
+          }
+        ]
+      }
+    };
+
+    function setLang(next) {
+      lang = next;
+      document.getElementById("lang-fr").style.cssText = next === "fr"
+        ? "background:#FFFFFF; color:#1E4D78; border:1px solid #E5E2DA;"
+        : "color:#586470;";
+      document.getElementById("lang-en").style.cssText = next === "en"
+        ? "background:#FFFFFF; color:#1E4D78; border:1px solid #E5E2DA;"
+        : "color:#586470;";
+      render();
+    }
+
+    function selectRole(idx) { selectedRoleIdx = idx; render(); }
+    function togglePos(w) {
+      if (w === "tuition") calcTuition = !calcTuition;
+      if (w === "transport") calcTransport = !calcTransport;
+      if (w === "canteen") calcCanteen = !calcCanteen;
+      render();
+    }
+    function setCalcMethod(m) { calcMethod = m; render(); }
+    function prevSlide() { if (currentSlide > 0) { currentSlide--; render(); } }
+    function nextSlide() {
+      const total = T[lang].slides.length;
+      currentSlide = currentSlide < total - 1 ? currentSlide + 1 : 0;
+      render();
+    }
+    function goSlide(i) { currentSlide = i; render(); }
+
+    function render() {
+      const t = T[lang];
+      const s = t.slides[currentSlide];
+      const total = t.slides.length;
+
+      document.getElementById("header-sub").textContent = t.headerSub;
+      document.getElementById("prev-label").textContent = t.prev;
+      document.getElementById("next-label").textContent = currentSlide === total - 1 ? t.finish : t.next;
+      document.getElementById("prev-btn").disabled = currentSlide === 0;
+      document.getElementById("slide-counter").textContent = `${currentSlide + 1} / ${total}`;
+      document.getElementById("progress-bar").style.width = `${((currentSlide + 1) / total) * 100}%`;
+
+      document.getElementById("slide-dots").innerHTML = t.slides
+        .map((_, i) =>
+          `<button type="button" onclick="goSlide(${i})" aria-label="Slide ${i + 1}" class="h-2.5 rounded-full transition-all cursor-pointer" style="width:${i === currentSlide ? "28px" : "10px"}; background:${i === currentSlide ? "#1E4D78" : "#D6D1C7"};"></button>`
+        ).join("");
+
+      let bodyHtml = "";
+
+      if (s.type === "hero") {
+        bodyHtml = `
+          <div class="grid gap-6 md:grid-cols-12 mt-6">
+            <div class="md:col-span-7 space-y-3 stagger-2">
+              ${s.problems.map((p) => `
+                <div class="rounded-md p-4" style="background:#F8F7F4; border:1px solid #E5E2DA;">
+                  <div class="flex items-center gap-2">
+                    <span class="rounded px-2 py-0.5 text-xs font-semibold" style="background:#E6EEF5; color:#1E4D78;">${p.tag}</span>
+                    <p class="text-sm font-bold" style="color:#16202B;">${p.title}</p>
+                  </div>
+                  <p class="mt-1.5 text-xs leading-relaxed" style="color:#586470;">${p.desc}</p>
+                </div>`).join("")}
+            </div>
+            <div class="md:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3 stagger-3">
+              ${s.metrics.map((m) => `
+                <div class="rounded-md p-4 flex flex-col justify-between" style="background:#F8F7F4; border:1px solid #E5E2DA;">
+                  <div>
+                    <p class="text-xs font-medium" style="color:#586470;">${m.label}</p>
+                    <p class="mt-1.5 text-base font-extrabold" style="color:#1E4D78;">${m.val}</p>
+                  </div>
+                  <p class="mt-2 text-xs leading-snug" style="color:#586470;">${m.sub}</p>
+                </div>`).join("")}
+            </div>
+          </div>`;
+      } else if (s.type === "roles") {
+        const active = s.roles[selectedRoleIdx] || s.roles[0];
+        bodyHtml = `
+          <div class="mt-6 grid gap-5 md:grid-cols-12">
+            <div class="md:col-span-5 grid grid-cols-2 gap-2.5 stagger-2">
+              ${s.roles.map((r, i) => `
+                <button type="button" onclick="selectRole(${i})" class="rounded-md p-3.5 text-start transition-colors cursor-pointer" style="background:${i === selectedRoleIdx ? "#E6EEF5" : "#F8F7F4"}; border:1px solid ${i === selectedRoleIdx ? "#1E4D78" : "#E5E2DA"};">
+                  <span class="inline-block rounded px-2 py-0.5 text-xs font-semibold" style="background:#FFFFFF; color:#1E4D78; border:1px solid #E5E2DA;">${r.badge}</span>
+                  <p class="mt-2 text-xs sm:text-sm font-bold" style="color:#16202B;">${r.name}</p>
+                </button>`).join("")}
+            </div>
+            <div class="md:col-span-7 rounded-md p-6 flex flex-col justify-between stagger-3" style="background:#F8F7F4; border:1px solid #E5E2DA;">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3" style="border-bottom:1px solid #E5E2DA;">
+                  <p class="text-lg font-bold" style="color:#16202B;">${active.name}</p>
+                  <span class="rounded px-2.5 py-1 text-xs font-semibold" style="background:#1E4D78; color:#FFFFFF;">${active.badge}</span>
+                </div>
+                <p class="mt-3 text-xs sm:text-sm font-medium" style="color:#586470;">${active.summary}</p>
+                <ul class="mt-4 space-y-3">
+                  ${active.items.map((it) => `
+                    <li class="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed" style="color:#16202B;">
+                      <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full" style="background:#2F7D4F;"></span>
+                      <span>${it}</span>
+                    </li>`).join("")}
+                </ul>
+              </div>
+            </div>
+          </div>`;
+      } else if (s.type === "cards4") {
+        bodyHtml = `
+          <div class="mt-6 grid gap-4 sm:grid-cols-2">
+            ${s.cards.map((c, i) => `
+              <div class="rounded-md p-5 flex flex-col justify-between stagger-${i + 1}" style="background:#F8F7F4; border:1px solid #E5E2DA;">
+                <div>
+                  <span class="inline-block rounded px-2 py-0.5 text-xs font-semibold" style="background:#E6EEF5; color:#1E4D78;">${c.tag}</span>
+                  <p class="mt-2.5 text-base font-bold" style="color:#16202B;">${c.title}</p>
+                  <p class="mt-1.5 text-xs sm:text-sm leading-relaxed" style="color:#586470;">${c.desc}</p>
+                </div>
+                <p class="mt-3 pt-2.5 text-xs font-semibold" style="border-top:1px solid #E5E2DA; color:#1E4D78;">${c.detail}</p>
+              </div>`).join("")}
+          </div>`;
+      } else if (s.type === "split") {
+        bodyHtml = `
+          <div class="mt-6 grid gap-5 md:grid-cols-2">
+            <div class="rounded-md p-5 stagger-2" style="background:#F8F7F4; border:1px solid #E5E2DA;">
+              <p class="text-sm font-bold pb-2.5" style="color:#1E4D78; border-bottom:1px solid #E5E2DA;">${s.leftTitle}</p>
+              <ul class="mt-3.5 space-y-3">
+                ${s.leftItems.map((it) => `
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed" style="color:#16202B;">
+                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full" style="background:#1E4D78;"></span>
+                    <span>${it}</span>
+                  </li>`).join("")}
+              </ul>
+            </div>
+            <div class="rounded-md p-5 stagger-3" style="background:#F8F7F4; border:1px solid #E5E2DA;">
+              <p class="text-sm font-bold pb-2.5" style="color:#2F7D4F; border-bottom:1px solid #E5E2DA;">${s.rightTitle}</p>
+              <ul class="mt-3.5 space-y-3">
+                ${s.rightItems.map((it) => `
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed" style="color:#16202B;">
+                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full" style="background:#2F7D4F;"></span>
+                    <span>${it}</span>
+                  </li>`).join("")}
+              </ul>
+            </div>
+          </div>`;
+      } else if (s.type === "pos") {
+        const totalAmt = (calcTuition ? 1200 : 0) + (calcTransport ? 450 : 0) + (calcCanteen ? 650 : 0);
+        const methods = lang === "fr"
+          ? [["cash","Espèces"],["check","Chèque différé"],["bank_transfer","Virement"],["cmi","Carte CMI"]]
+          : [["cash","Cash"],["check","Post-dated Cheque"],["bank_transfer","Bank Transfer"],["cmi","CMI Card"]];
+        bodyHtml = `
+          <div class="mt-6 grid gap-5 md:grid-cols-12">
+            <div class="md:col-span-7 space-y-3 stagger-2">
+              <label class="flex items-center justify-between gap-3 rounded-md p-3.5 cursor-pointer" style="background:#F8F7F4; border:1px solid #E5E2DA;">
+                <span class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold" style="color:#16202B;">
+                  <input type="checkbox" ${calcTuition ? "checked" : ""} onchange="togglePos('tuition')" style="accent-color:#1E4D78;" />
+                  ${s.tuitionLabel}
+                </span>
+                <span class="tabular-nums text-xs sm:text-sm font-bold" style="color:#16202B;">1 200 MAD</span>
+              </label>
+              <label class="flex items-center justify-between gap-3 rounded-md p-3.5 cursor-pointer" style="background:#F8F7F4; border:1px solid #E5E2DA;">
+                <span class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold" style="color:#16202B;">
+                  <input type="checkbox" ${calcTransport ? "checked" : ""} onchange="togglePos('transport')" style="accent-color:#1E4D78;" />
+                  ${s.transportLabel}
+                </span>
+                <span class="tabular-nums text-xs sm:text-sm font-bold" style="color:#1E4D78;">+450 MAD</span>
+              </label>
+              <label class="flex items-center justify-between gap-3 rounded-md p-3.5 cursor-pointer" style="background:#F8F7F4; border:1px solid #E5E2DA;">
+                <span class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold" style="color:#16202B;">
+                  <input type="checkbox" ${calcCanteen ? "checked" : ""} onchange="togglePos('canteen')" style="accent-color:#1E4D78;" />
+                  ${s.canteenLabel}
+                </span>
+                <span class="tabular-nums text-xs sm:text-sm font-bold" style="color:#1E4D78;">+650 MAD</span>
+              </label>
+              <div class="flex flex-wrap gap-2 pt-1">
+                ${methods.map(([k, lbl]) => `
+                  <button type="button" onclick="setCalcMethod('${k}')" class="rounded-md px-3 py-1.5 text-xs font-semibold cursor-pointer" style="background:${calcMethod === k ? "#E6EEF5" : "#FFFFFF"}; color:${calcMethod === k ? "#1E4D78" : "#586470"}; border:1px solid ${calcMethod === k ? "#1E4D78" : "#E5E2DA"};">${lbl}</button>
+                `).join("")}
+              </div>
+              <p class="rounded-md px-3 py-2 text-xs font-medium" style="background:#EDF7F1; color:#2F7D4F; border:1px solid #C8E6D4;">
+                ✓ ${s.guardNote}
+              </p>
+            </div>
+            <div class="md:col-span-5 rounded-md p-5 flex flex-col justify-between stagger-3" style="background:#F8F7F4; border:1px solid #E5E2DA;">
+              <div>
+                <div class="flex items-center justify-between">
+                  <p class="text-xs font-bold uppercase tracking-wider" style="color:#1E4D78;">${lang === "fr" ? "Aperçu du Reçu" : "Receipt Preview"}</p>
+                  <span class="rounded px-2 py-0.5 text-xs font-semibold" style="background:#FFFFFF; border:1px solid #E5E2DA; color:#586470;">INV-2027-0014</span>
+                </div>
+                <p class="mt-2 text-sm font-bold" style="color:#16202B;">Youssef Alami · CE1</p>
+                <p class="text-xs" style="color:#586470;">Parent : Rachid Alami</p>
+                ${calcMethod === "check" ? `<p class="mt-2 rounded px-2.5 py-1.5 text-xs" style="background:#FFFFFF; border:1px solid #E5E2DA; color:#16202B;">${lang === "fr" ? "Chèque Attijari · Échéance 31/01/2027" : "Attijari Cheque · Maturity 31/01/2027"}</p>` : ""}
+                <div class="mt-4 pt-3" style="border-top:1px solid #E5E2DA;">
+                  <p class="text-xs" style="color:#586470;">${lang === "fr" ? "Total encaissé" : "Total Collected"}</p>
+                  <p class="tabular-nums mt-1 text-3xl font-extrabold" style="color:#1E4D78;">${totalAmt.toLocaleString("fr-MA")} MAD</p>
+                </div>
+              </div>
+              <div class="mt-4 rounded p-2.5 text-center text-xs font-semibold" style="background:#FFFFFF; border:1px dashed #1E4D78; color:#1E4D78;">
+                ${lang === "fr" ? "1 paiement · 1 reçu officiel imprimable" : "1 payment · 1 printable official receipt"}
+              </div>
+            </div>
+          </div>`;
+      } else if (s.type === "closing") {
+        bodyHtml = `
+          <div class="mt-6 grid gap-5 md:grid-cols-12">
+            <div class="md:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3 stagger-2">
+              ${s.roadmap.map((r) => `
+                <div class="rounded-md p-4" style="background:#F8F7F4; border:1px solid #E5E2DA;">
+                  <span class="inline-block rounded px-2 py-0.5 text-xs font-bold" style="background:#E6EEF5; color:#1E4D78;">${r.day}</span>
+                  <p class="mt-2 text-sm font-bold" style="color:#16202B;">${r.title}</p>
+                  <p class="mt-1 text-xs leading-relaxed" style="color:#586470;">${r.desc}</p>
+                </div>`).join("")}
+            </div>
+            <div class="md:col-span-6 rounded-md p-5 stagger-3" style="background:#F8F7F4; border:1px solid #E5E2DA;">
+              <div class="flex items-center gap-2 pb-3" style="border-bottom:1px solid #E5E2DA;">
+                <span class="live-dot h-2.5 w-2.5 rounded-full" style="background:#2F7D4F;"></span>
+                <p class="text-sm font-bold" style="color:#16202B;">${s.demoTitle}</p>
+              </div>
+              <div class="mt-4 space-y-2.5">
+                ${s.demoSteps.map((st) => `
+                  <div class="rounded px-3.5 py-2.5 text-xs sm:text-sm font-medium" style="background:#FFFFFF; border:1px solid #E5E2DA; color:#16202B;">${st}</div>`).join("")}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      document.getElementById("slide-stage").innerHTML = `
+        <div class="slide-enter">
+          <div class="stagger-1">
+            <span class="inline-block rounded px-2.5 py-1 text-xs font-bold tracking-wider" style="background:#E6EEF5; color:#1E4D78;">${s.kicker}</span>
+            <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight" style="color:#16202B;">${s.title}</h1>
+            <p class="mt-2 max-w-4xl text-xs sm:text-sm leading-relaxed" style="color:#586470;">${s.subtitle}</p>
+          </div>
+          ${bodyHtml}
+        </div>
+      `;
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
